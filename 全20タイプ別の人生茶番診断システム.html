@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生茶番診断 - あなたが無意識に演じている役柄 -</title>
+    <style>
+      :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ff9a9e 100%);
+        --card-bg: rgba(255, 255, 255, 0.95);
+        --text-main: #333333;
+        --text-sub: #666666;
+        --accent: #ff6b6b;
+        --btn-bg: #f8f9fa;
+        --btn-hover: #e9ecef;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      }
+
+      body {
+        background: var(--primary-gradient);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        color: var(--text-main);
+        overflow-x: hidden;
+      }
+
+      .container {
+        background: var(--card-bg);
+        width: 100%;
+        max-width: 600px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.5s ease forwards;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Typography */
+      h1 {
+        font-size: 1.8rem;
+        text-align: center;
+        margin-bottom: 10px;
+        color: #4a4a4a;
+        line-height: 1.4;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        margin: 20px 0 10px;
+        color: #764ba2;
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        margin: 15px 0 5px;
+        color: #333;
+        border-left: 4px solid #ff9a9e;
+        padding-left: 10px;
+      }
+
+      p {
+        line-height: 1.6;
+        margin-bottom: 15px;
+        color: var(--text-sub);
+      }
+
+      .subtitle {
+        text-align: center;
+        font-size: 1rem;
+        color: #666;
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+
+      .catch-copy {
+        text-align: center;
+        background: #f0f0f0;
+        padding: 10px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        margin-bottom: 30px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 12px;
+        background: var(--btn-bg);
+        color: var(--text-main);
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-align: left;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      .btn:hover {
+        background: var(--btn-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-primary {
+        background: #764ba2;
+        color: white;
+        text-align: center;
+        font-weight: bold;
+        margin-top: 20px;
+      }
+
+      .btn-primary:hover {
+        background: #667eea;
+        color: white;
+      }
+
+      .btn-secondary {
+        background: white;
+        border: 2px solid #764ba2;
+        color: #764ba2;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      /* Progress Bar */
+      .progress-container {
+        width: 100%;
+        height: 6px;
+        background: #e0e0e0;
+        border-radius: 3px;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(to right, #667eea, #764ba2);
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      /* Question Styles */
+      .question-text {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 25px;
+        text-align: center;
+      }
+
+      /* Result Styles */
+      .result-header {
+        text-align: center;
+        background: #fdfdfd;
+        padding: 20px;
+        border-radius: 15px;
+        border: 2px solid #ff9a9e;
+        margin-bottom: 25px;
+      }
+
+      .result-icon {
+        font-size: 4rem;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .result-title {
+        font-size: 1.5rem;
+        color: #764ba2;
+        margin-bottom: 5px;
+      }
+
+      .box {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        color: white;
+        margin-bottom: 5px;
+      }
+
+      .tag-brain {
+        background: #667eea;
+      }
+      .tag-quantum {
+        background: #ff9a9e;
+      }
+
+      ul {
+        padding-left: 20px;
+        margin-bottom: 15px;
+      }
+
+      li {
+        margin-bottom: 8px;
+        color: var(--text-sub);
+      }
+
+      .message-box {
+        background: #fff0f6;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        border: 1px dashed #ff9a9e;
+        margin-top: 20px;
+      }
+
+      .message-text {
+        font-style: italic;
+        color: #d63384;
+        font-weight: 500;
+      }
+
+      /* Loading */
+      .loader {
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #764ba2;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 50px auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 20px;
+          border-radius: 15px;
+        }
+        h1 {
+          font-size: 1.5rem;
+        }
+        .btn {
+          padding: 12px;
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+  <body style="">
+    <div class="container" id="app">
+      <!-- Screen 1: Start -->
+      <div id="start-screen" class="fade-in">
+        <h1>🎬 人生茶番診断</h1>
+        <p class="subtitle">あなたが無意識に演じている役柄</p>
+        <div class="catch-copy">心理学 × 脳科学 × 量子力学で、<br>あなたの人生脚本を解読！🔮</div>
+        <div style="text-align: center; font-size: 3rem; margin: 30px 0">🎭</div>
+        <p style="text-align: center; font-size: 0.9rem">
+          全12問・所要時間約2分<br>
+          直感で選んでください✨
+        </p>
+        <button class="btn btn-primary" onclick="startQuiz()">診断を始める ▶︎</button>
+      </div>
+
+      <!-- Screen 2: Quiz -->
+      <div id="quiz-screen" class="hidden">
+        <div class="progress-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="question-count" style="text-align: center; color: #999; font-size: 0.8rem; margin-bottom: 10px">
+          Q.<span id="current-q-num">1</span> / 12
+        </div>
+        <div class="question-text" id="question-text">質問がここに表示されます</div>
+        <div id="options-container">
+          <!-- Options will be injected here -->
+        </div>
+      </div>
+
+      <!-- Screen 3: Loading -->
+      <div id="loading-screen" class="hidden" style="text-align: center">
+        <div class="loader"></div>
+        <p>あなたの人生脚本を解析中...</p>
+        <p style="font-size: 0.8rem; color: #999">脳内シナリオをスキャンしています🧠</p>
+      </div>
+
+      <!-- Screen 4: Result -->
+      <div id="result-screen" class="hidden">
+        <div class="result-header fade-in">
+          <span class="result-icon" id="result-icon">🦄</span>
+          <div style="font-size: 0.9rem; color: #666">あなたの演じている役は...</div>
+          <h2 class="result-title" id="result-title">タイトル</h2>
+        </div>
+
+        <div class="fade-in" style="animation-delay: 0.2s">
+          <div class="box">
+            <h3>🎭 あなたの茶番</h3>
+            <p id="result-desc">説明文</p>
+          </div>
+
+          <div class="box">
+            <span class="tag tag-brain">🧠 脳科学的解説</span>
+            <p id="result-brain">解説文</p>
+          </div>
+
+          <div class="box">
+            <span class="tag tag-quantum">⚛️ 量子力学的視点</span>
+            <p id="result-quantum">解説文</p>
+          </div>
+
+          <div class="box">
+            <h3>💡 今日から使える対処法</h3>
+            <ul id="result-tips">
+              <!-- Tips injected here -->
+            </ul>
+          </div>
+
+          <div class="message-box">
+            <h3>💖 魂へのメッセージ</h3>
+            <p class="message-text" id="result-msg">メッセージ</p>
+          </div>
+
+          <button class="btn btn-primary" onclick="shareTwitter()">𝕏 で結果をシェアする</button>
+          <button class="btn btn-secondary" onclick="restartQuiz()">もう一度診断する ↺</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // --- Data Configuration ---
+
+      // Mapping answers to Types (1-20)
+      // Indexes correspond to the type IDs below
+      const questionData = [
+        {
+          q: '朝起きた時、最初に思うことは？',
+          options: [
+            { text: '今日も頑張らなきゃ...', types: [5, 2] },
+            { text: 'あと5分...完璧な目覚めじゃない', types: [3, 7] },
+            { text: '何か悪いことが起きそう', types: [1, 14] },
+            { text: 'さて、今日はどうサボろうか', types: [9, 6] },
+          ],
+        },
+        {
+          q: '褒められた時の反応は？',
+          options: [
+            { text: '「いやいや全然...」と全力否定', types: [4, 17] },
+            { text: '「やっぱり？」素直に受け取る', types: [12, 19] },
+            { text: '裏があるんじゃ...と疑う', types: [16, 14] },
+            { text: '何も感じない', types: [20, 7] },
+          ],
+        },
+        {
+          q: '予定がキャンセルになったら？',
+          options: [
+            { text: 'やった！自由時間！', types: [9, 18] },
+            { text: '急に不安になる。何すればいいの？', types: [5, 19] },
+            { text: '嫌われたかも...と落ち込む', types: [1, 4] },
+            { text: '完璧な代替プランを3時間考える', types: [7, 11] },
+          ],
+        },
+        {
+          q: '人間関係で大事なのは？',
+          options: [
+            { text: 'とにかく嫌われないこと', types: [4, 17] },
+            { text: '深入りしないこと', types: [9, 2] },
+            { text: '刺激的であること', types: [8, 18] },
+            { text: '与え続けること', types: [15, 10] },
+          ],
+        },
+        {
+          q: '失敗した時、真っ先に思うのは？',
+          options: [
+            { text: 'やっぱり私はダメだ', types: [1, 13] },
+            { text: 'まだ準備不足だった', types: [11, 3] },
+            { text: '誰かのせいだ', types: [16, 12] },
+            { text: 'データとして記録', types: [20, 7] },
+          ],
+        },
+        {
+          q: '休日の理想の過ごし方は？',
+          options: [
+            { text: '予定びっしり！暇は敵！', types: [5, 8] },
+            { text: '勉強会とかセミナーとか', types: [11, 3] },
+            { text: '誰にも会わず引きこもる', types: [2, 17] },
+            { text: 'SNSチェックとネットサーフィン', types: [19, 14] },
+          ],
+        },
+        {
+          q: '恋愛でよくあるパターンは？',
+          options: [
+            { text: 'いい感じになると逃げる', types: [9, 20] },
+            { text: '同じタイプの人を好きになる', types: [13, 10] },
+            { text: '相手に尽くしすぎて疲れる', types: [15, 4] },
+            { text: '運命の人を待ち続ける', types: [6, 12] },
+          ],
+        },
+        {
+          q: '新しいことを始める時は？',
+          options: [
+            { text: '完璧に準備してから', types: [3, 7] },
+            { text: '情報収集が終わらない', types: [11, 14] },
+            { text: '始めるけど途中で自爆', types: [10, 8] },
+            { text: 'そもそも始めない', types: [9, 17] },
+          ],
+        },
+        {
+          q: '平和な日常が続くと？',
+          options: [
+            { text: '落ち着かない、何か起こる予感', types: [18, 8] },
+            { text: '退屈で死にそう', types: [19, 12] },
+            { text: 'やっと休める...でも不安', types: [5, 14] },
+            { text: '平和っていいよね', types: [] }, // No score, purely neutral
+          ],
+        },
+        {
+          q: '他人から見たあなたは？',
+          options: [
+            { text: 'いつも忙しそう', types: [5, 2] },
+            { text: 'いい人だけど疲れてそう', types: [4, 15] },
+            { text: '何考えてるかわからない', types: [20, 17] },
+            { text: 'ドラマの主人公みたい', types: [1, 18] },
+          ],
+        },
+        {
+          q: '頼まれごとをされたら？',
+          options: [
+            { text: '断れずに引き受ける', types: [4, 15] },
+            { text: '条件を考えすぎて返事できない', types: [7, 11] },
+            { text: '自分一人でやろうとする', types: [2, 16] },
+            { text: 'どうやって逃げるか考える', types: [9, 17] },
+          ],
+        },
+        {
+          q: '人生のゴールは？',
+          options: [
+            { text: 'いつか何か凄いことを', types: [6, 12] },
+            { text: '完璧な自分になること', types: [3, 11] },
+            { text: '誰かの役に立つこと', types: [15, 4] },
+            { text: '正直わからない', types: [20, 7] },
+          ],
+        },
+      ];
+
+      const resultsData = {
+        1: {
+          icon: '🎪',
+          title: '悲劇のヒロイン/ヒーロー',
+          desc: '「私はいつも不幸」という物語を無意識に完成させようとしています。幸せになりかけると、無意識に脚本通り「かわいそうな私」に戻ろうとする力が働いています。',
+          brain:
+            '脳の「確証バイアス」が作動中。ネガティブな出来事だけを記憶に残し、幸運は「たまたま」で処理してしまっています。',
+          quantum: '「不幸な自分」を観測し続けているため、量子ゼノン効果でその現実が固定化されています。',
+          tips: [
+            '毎晩「今日の小さな幸運3つ」を記録する',
+            '「でも」「だって」禁止令を出す',
+            '幸せな時こそ「やっぱりね！」と言う',
+          ],
+          msg: 'あなたはもう、幸せになる許可を出していいんですよ。誰も怒りません。',
+        },
+        2: {
+          icon: '🦸',
+          title: '孤独な戦士',
+          desc: '「私一人で何でもやらなきゃ」という無理ゲー脚本で生きています。頼ることは弱さだと勘違いし、孤立を深めています。',
+          brain:
+            '扁桃体が「他人=危険・裏切り」と判断しています。オキシトシン（愛情ホルモン）の受容体が少し閉じているかもしれません。',
+          quantum: '「助けてもらえない世界」を観測しているから、助けの手がすぐそばにあっても見えなくなっています。',
+          tips: [
+            '週1回、些細なことでも人に頼む練習',
+            '「助けて」を言えた自分を褒める',
+            '実験として「頼ったらどうなるか」観察する',
+          ],
+          msg: '鎧を脱いでも、あなたは十分強いのです。たまには背中を預けてみて。',
+        },
+        3: {
+          icon: '🎨',
+          title: '万年準備中クリエイター',
+          desc: '「完璧になったら始める」と言いながら、永遠に準備運動をしています。本番を避けるために準備をしていることに気づいていません。',
+          brain: 'ドーパミン報酬を「準備すること」自体から得てしまっています。本番の不確実性を脳が過剰に恐れています。',
+          quantum: '可能性の波のまま留まり、現実に収束（崩壊）させることを恐れています。未確定の状態に安住しています。',
+          tips: [
+            '「クソみたいな初稿」を作る許可を出す',
+            '5分タイマー作戦（5分だけやる）',
+            '「下手な行動 > 完璧な妄想」を呪文にする',
+          ],
+          msg: 'あなたの60点は、誰かにとっての100点です。出し惜しみしないで。',
+        },
+        4: {
+          icon: '🎭',
+          title: 'いい人疲弊劇場',
+          desc: '「嫌われたら死ぬ」という設定で生きています。他人の機嫌を取ることに全エネルギーを使い、自分の魂がスカスカです。',
+          brain:
+            '社会的痛みを身体的痛みと同じ脳領域で処理しています。ミラーニューロンが過剰反応し、他人の不機嫌を自分のせいだと誤認しています。',
+          quantum: '「嫌われる自分」を観測しないために、先回りして消耗する現実を創造しています。',
+          tips: [
+            '週1回「小さなNO」を言う練習',
+            '嫌われても死なないことを体験で証明する',
+            '「私を嫌う人もいる」と許可する',
+          ],
+          msg: '全員に好かれるのは、神様でも無理です。あなたを大切にする人を大切にして。',
+        },
+        5: {
+          icon: '⏰',
+          title: '忙しい = 偉いマン',
+          desc: '忙しさで自己価値を証明しようとしています。空白の時間を「悪」とし、マグロのように止まると死ぬと思い込んでいます。',
+          brain: 'コルチゾール（ストレスホルモン）中毒状態。暇 = 不安という神経回路ができあがっています。',
+          quantum: '「忙しい自分」を観測することでしか、自分の存在を確認できなくなっています。',
+          tips: [
+            '「何もしない時間」をあえて予定に入れる',
+            '忙しさ自慢を1週間禁止してみる',
+            '鏡の前で「存在するだけで価値がある」と言う',
+          ],
+          msg: 'あなたはDoing（すること）ではなく、Being（あること）で愛されています。',
+        },
+        6: {
+          icon: '🔮',
+          title: 'いつか来る奇跡待ち',
+          desc: '「運命の日」や「理想の相手」が来るまで、今の人生は仮のものだと思っています。現実を見ずに未来の妄想に生きています。',
+          brain: 'ドーパミンを「期待」からしか得られない状態。報酬予測エラー回路が「今」に報酬を見出せていません。',
+          quantum: '「未来の可能性」ばかり観測し、「今の現実」を固定化していないため、現実が希薄になっています。',
+          tips: [
+            '「今日が本番」と毎朝宣言する',
+            '「仮」の生活の中に本気を1つ入れる',
+            '未来より今を10%豊かにする行動をとる',
+          ],
+          msg: 'シンデレラも舞踏会に行く行動をしたから魔法がかかりました。迎えは来ません、行きましょう。',
+        },
+        7: {
+          icon: '🧠',
+          title: '分析麻痺パラライザー',
+          desc: '考えすぎて動けません。石橋を叩きすぎて壊すタイプ。行動のリスクを計算しすぎて、何もしない最大のリスクを犯しています。',
+          brain:
+            '前頭前野が暴走し、扁桃体の不安を増幅させています。「考える」ことで「行動の不安」を先延ばしにする防衛機制です。',
+          quantum: 'あらゆる可能性を同時に観測しようとして、どの現実も選べない「重ね合わせ」の状態から抜け出せません。',
+          tips: [
+            '「70%の情報で決める」ルールを作る',
+            '考える時間を1日30分に制限する',
+            '「不安は行動でしか消えない」と知る',
+          ],
+          msg: '正解を探すのではなく、選んだ道を正解にするのです。',
+        },
+        8: {
+          icon: '🎢',
+          title: 'ジェットコースター人生製造機',
+          desc: '平和が続くと退屈し、無意識にトラブルの種を撒いてドラマを作ります。安定を「死」のように感じています。',
+          brain:
+            'ドーパミン刺激を「ドラマ（危機と解決）」から得る回路が強固です。平穏 = 退屈 = 危険という誤認識があります。',
+          quantum: '「波乱万丈の自分」を観測することで、生の実感を強めています。',
+          tips: [
+            '健全な刺激源を見つける（スポーツ、創作など）',
+            '「平和も悪くない」を実験として2週間試す',
+            'ドラマを作らなかった日を記録して褒める',
+          ],
+          msg: '幸せは退屈な顔をしてやってきます。その穏やかさを抱きしめて。',
+        },
+        9: {
+          icon: '🏃',
+          title: '逃亡者ランナー',
+          desc: '責任や深い関係から逃げ続けています。自由を求めているようで、実は「拘束される恐怖」に追われています。',
+          brain:
+            '愛着システムが「親密さ=危険」と学習済み。オキシトシンが出ると逆に不安が高まる逆説的反応が起きています。',
+          quantum: '「特定の場所・人」に収束することを拒否し、波のまま逃げ続けています。',
+          tips: [
+            '逃げたくなる瞬間を「来た！」と観察する',
+            '小さなコミットメントから練習（植物を育てる等）',
+            '「逃げずにいられた」時間を記録する',
+          ],
+          msg: '逃げるのをやめた場所が、あなたの居場所になります。',
+        },
+        10: {
+          icon: '💸',
+          title: '自己破壊サボタージュ職人',
+          desc: 'あと一歩で成功するという時に、なぜか失敗する行動を取ります。「成功して変わってしまうこと」を恐れています。',
+          brain:
+            '「成功した自分」が自己イメージと不一致（認知的不協和）を起こし、脳が「失敗した自分」というホームポジションに戻そうとします。',
+          quantum: '「成功した自分」という現実の波動に周波数を合わせられず、ノイズを出してキャンセルしています。',
+          tips: [
+            '「成功しても私は私」と毎日唱える',
+            '小さな成功を「受け取る練習」をする',
+            'サボタージュのパターンを日記に記録する',
+          ],
+          msg: 'あなたは幸せになる責任があります。もう自分をいじめないで。',
+        },
+        11: {
+          icon: '🎓',
+          title: '永遠の学生シンドローム',
+          desc: '資格や知識を集めることが目的化し、実践しません。学ぶことで「やっている感」を出して安心しています。',
+          brain: '学習自体がドーパミン報酬になっています。「準備=安全地帯」「実践=危険地帯」という回路ができています。',
+          quantum: '「準備中の自分」という可能性に留まり、「結果を出す自分」を観測したくない状態です。',
+          tips: [
+            '「下手でも実践」ルールを作る',
+            'インプット1に対してアウトプット1を行う',
+            '「知識コレクター」から「実験者」へシフト',
+          ],
+          msg: '泳ぎ方を本で読んでも泳げません。水に飛び込みましょう。',
+        },
+        12: {
+          icon: '👑',
+          title: '隠れナルシシスト',
+          desc: '「私は特別だ」という思いと「誰もわかってくれない」という思いが同居しています。普通の幸せをどこか馬鹿にしています。',
+          brain: 'ドーパミン報酬を「特別感」からしか得られず、現実の小さな喜びを脳が「報酬」と認識できません。',
+          quantum: '「特別な自分」だけを観測し、「普通に幸せな自分」という現実を拒絶しています。',
+          tips: [
+            '日常の小さな喜びを「これも悪くない」と認める',
+            '「特別じゃなくても愛される」を実験する',
+            '完璧主義と特別主義は表裏一体と知る',
+          ],
+          msg: '特別でなくても、あなたは唯一無二です。普通の幸せを味わって。',
+        },
+        13: {
+          icon: '🔁',
+          title: 'ループ再生プレイヤー',
+          desc: '同じようなダメな相手、同じような失敗を何度も繰り返します。「今度こそは」と挑んで返り討ちに遭います。',
+          brain: '「反復強迫」。脳は未解決の問題を解決しようとして、無意識に同じシチュエーションを再現します。',
+          quantum: '過去の波動パターンを何度も観測し、同じ現実を固定化（コピー＆ペースト）しています。',
+          tips: ['「また来たこのパターン！」と気づく', 'いつもと違う選択をあえてする', '過去の傷を癒やす作業をする'],
+          msg: '再生ボタンを押しているのはあなたです。別のディスクに入れ替えましょう。',
+        },
+        14: {
+          icon: '🕳️',
+          title: '穴掘り職人',
+          desc: '何もないところに問題を見つけて心配します。不安がないと逆に「何か見落としているのでは」と不安になります。',
+          brain: '扁桃体が過活動状態。「問題を見つける=自分を守る」という条件付けがされています。',
+          quantum: '「問題がある現実」を観測し続け、その波動を引き寄せて具現化しています。',
+          tips: [
+            '「今、実際に起きている問題」と「妄想」を分ける',
+            '1日1回「全部うまくいってる」と言ってみる',
+            '心配事の95%は現実化しないデータを知る',
+          ],
+          msg: '心配する才能を、夢を描く才能に使ってください。',
+        },
+        15: {
+          icon: '🎁',
+          title: '与えすぎ破産マーチャント',
+          desc: '他人に尽くすことでしか自分の価値を感じられません。受け取ることが苦手で、エネルギーが枯渇しています。',
+          brain: '「与える=愛される」という神経回路。受け取ると罪悪感が発生するよう刷り込まれています。',
+          quantum: '「与える側の自分」だけを観測し、「受け取る自分」を拒否しているため、循環が止まっています。',
+          tips: [
+            '「ありがとう」だけで受け取る練習をする',
+            'Give & Take のバランスシートをつける',
+            '「受け取らないと相手も喜びを失う」と知る',
+          ],
+          msg: 'あなたは愛されるために、何かを差し出す必要はありません。',
+        },
+        16: {
+          icon: '⚔️',
+          title: '戦闘モード常駐戦士',
+          desc: '誰も攻撃していないのに、常にファイティングポーズをとっています。世界を敵だと認識しています。',
+          brain:
+            '交感神経優位で常に興奮状態。過去のトラウマで扁桃体が過敏になり、安全な環境でも「危険」を誤検知します。',
+          quantum: '「敵対的な世界」を観測し続け、攻撃的な現実を創造しています。',
+          tips: [
+            '深呼吸で副交感神経を活性化させる',
+            '「今ここに危険はない」と確認する',
+            '誰かの言葉を攻撃と解釈する前に5秒待つ',
+          ],
+          msg: '剣を置いて大丈夫。世界はあなたが思うより優しい場所です。',
+        },
+        17: {
+          icon: '👻',
+          title: '透明人間志願者',
+          desc: '目立たないように、嫌われないように、存在感を消しています。「私はここにいない」ふりをしています。',
+          brain: '「見られる=危険」という学習をしています。社会的注目が脳に脅威として処理されています。',
+          quantum: '「存在しない自分」を観測しようとしている矛盾した状態です。',
+          tips: [
+            '小さく目立つ練習（好きな服を着る等）',
+            '「見られても大丈夫だった」経験を積む',
+            '「私はここにいていい」と毎日唱える',
+          ],
+          msg: 'あなたの色を見せてください。世界はその彩りを待っています。',
+        },
+        18: {
+          icon: '🎪',
+          title: 'カオス製造マシーン',
+          desc: '整理整頓された状態が苦手で、状況を複雑にします。混乱の中でこそ生き生きするタイプです。',
+          brain: 'カオスな環境に適応しすぎて、平和な状態に脳が違和感（エラー）を感じています。',
+          quantum: '「混乱した現実」を観測し続け、秩序（エントロピーの減少）を拒絶しています。',
+          tips: [
+            '「平和な退屈」を実験してみる',
+            'ドラマを作りたい衝動が来たら10秒数える',
+            'カオスへの渇望を創作活動で満たす',
+          ],
+          msg: '静寂の中にある豊かさに気づけば、最強になれます。',
+        },
+        19: {
+          icon: '📱',
+          title: '承認中毒スクローラー',
+          desc: 'いいねの数や他人の評価が自分の価値だと思っています。常に誰かに見られていないと不安です。',
+          brain: 'ドーパミン報酬を外部承認から得る回路に依存。SNSの変動比率スケジュールに脳がハッキングされています。',
+          quantum: '「他人の観測」に依存し、自分で自分を観測していないため、自己の存在が不安定です。',
+          tips: [
+            '1日1回、自分で自分を褒める',
+            'SNS断食（デジタルデトックス）',
+            '「誰も見ていない時の自分」を大切にする',
+          ],
+          msg: 'あなたの価値は、画面の中にはありません。あなたの中にあります。',
+        },
+        20: {
+          icon: '🧊',
+          title: '感情冷凍庫',
+          desc: '感情を感じることを拒否し、全て理屈で処理します。「泣くのは無駄」「怒るのは損」と考えています。',
+          brain: '感情回路と思考回路の断絶。感情を「弱さ」と誤認し、前頭前野で抑え込んでいます。',
+          quantum: '「感情のない自分」を観測し、波動の振幅を抑圧しているため、人生の彩りが失われています。',
+          tips: [
+            '感情に名前をつける練習（「今、怒ってる」等）',
+            '身体感覚から感情を探る',
+            '「感じることは強さ」と再定義する',
+          ],
+          msg: '氷を溶かしても、あなたは壊れません。涙は魂のデトックスです。',
+        },
+      };
+
+      // State
+      let currentQuestionIndex = 0;
+      let scores = {}; // { typeId: score }
+
+      // DOM Elements
+      const startScreen = document.getElementById('start-screen');
+      const quizScreen = document.getElementById('quiz-screen');
+      const resultScreen = document.getElementById('result-screen');
+      const loadingScreen = document.getElementById('loading-screen');
+      const progressBar = document.getElementById('progress-bar');
+      const currentQNum = document.getElementById('current-q-num');
+      const questionText = document.getElementById('question-text');
+      const optionsContainer = document.getElementById('options-container');
+
+      // Init scores
+      for (let i = 1; i <= 20; i++) {
+        scores[i] = 0;
+      }
+
+      // --- Functions ---
+
+      function startQuiz() {
+        startScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        quizScreen.classList.add('fade-in');
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const qData = questionData[currentQuestionIndex];
+
+        // Update progress
+        const percent = (currentQuestionIndex / questionData.length) * 100;
+        progressBar.style.width = `${percent}%`;
+        currentQNum.textContent = currentQuestionIndex + 1;
+
+        // Animate text change
+        questionText.classList.remove('fade-in');
+        void questionText.offsetWidth; // trigger reflow
+        questionText.classList.add('fade-in');
+        questionText.textContent = qData.q;
+
+        // Options
+        optionsContainer.innerHTML = '';
+        qData.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'btn fade-in';
+          btn.style.animationDelay = `${idx * 0.1}s`;
+          btn.textContent = opt.text;
+          btn.onclick = () => handleAnswer(opt.types);
+          optionsContainer.appendChild(btn);
+        });
+      }
+
+      function handleAnswer(targetTypes) {
+        // Add scores
+        targetTypes.forEach((typeId) => {
+          if (scores[typeId] !== undefined) {
+            scores[typeId]++;
+          }
+        });
+
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questionData.length) {
+          renderQuestion();
+        } else {
+          showLoading();
+        }
+      }
+
+      function showLoading() {
+        quizScreen.classList.add('hidden');
+        loadingScreen.classList.remove('hidden');
+
+        // Simulate processing time
+        setTimeout(() => {
+          loadingScreen.classList.add('hidden');
+          showResult();
+        }, 1500);
+      }
+
+      function showResult() {
+        // Find max score
+        let maxScore = -1;
+        let resultType = 1;
+
+        // Randomize checking order to break ties randomly
+        const typeIds = Object.keys(scores)
+          .map(Number)
+          .sort(() => Math.random() - 0.5);
+
+        for (const id of typeIds) {
+          if (scores[id] > maxScore) {
+            maxScore = scores[id];
+            resultType = id;
+          }
+        }
+
+        // Fallback if score is 0 (unlikely)
+        if (maxScore === 0) resultType = Math.floor(Math.random() * 20) + 1;
+
+        const data = resultsData[resultType];
+
+        // Fill Data
+        document.getElementById('result-icon').textContent = data.icon;
+        document.getElementById('result-title').textContent = data.title;
+        document.getElementById('result-desc').textContent = data.desc;
+        document.getElementById('result-brain').textContent = data.brain;
+        document.getElementById('result-quantum').textContent = data.quantum;
+        document.getElementById('result-msg').textContent = data.msg;
+
+        const tipsUl = document.getElementById('result-tips');
+        tipsUl.innerHTML = '';
+        data.tips.forEach((tip) => {
+          const li = document.createElement('li');
+          li.textContent = tip;
+          tipsUl.appendChild(li);
+        });
+
+        // Show Screen
+        resultScreen.classList.remove('hidden');
+      }
+
+      function restartQuiz() {
+        currentQuestionIndex = 0;
+        for (let i = 1; i <= 20; i++) {
+          scores[i] = 0;
+        }
+        resultScreen.classList.add('hidden');
+        startScreen.classList.remove('hidden');
+      }
+
+      function shareTwitter() {
+        const title = document.getElementById('result-title').textContent;
+        const text = `私の人生茶番タイプは...【${title}】でした！🎭%0a%0aあなたの無意識の役柄は何？%0a#人生茶番診断`;
+        const url = window.location.href; // Assuming hosted URL
+        window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+      }
+    </script>
+  
+
+</body></html>
